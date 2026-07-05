@@ -90,4 +90,10 @@ jobs:
       - name: Install cargo-audit
         run: cargo install cargo-audit
       - name: Run audit
-        run: cargo audit --ignore RUSTSEC-2023-0071
+        # RUSTSEC-2023-0071: RSA Marvin timing side-channel, no fix available.
+        # RUSTSEC-2026-0194/0195: quick-xml DoS via untrusted XML — reaches us
+        #   only through opendal's S3 XML parsing (opendal pins quick-xml ^0.38
+        #   via loco-rs 0.16, so 0.41 isn't selectable yet). We use local-filesystem
+        #   upload storage, never an XML/S3 backend, so the path is unreachable.
+        #   Drop these once loco bumps opendal.
+        run: cargo audit --ignore RUSTSEC-2023-0071 --ignore RUSTSEC-2026-0194 --ignore RUSTSEC-2026-0195
