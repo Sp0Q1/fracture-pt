@@ -800,6 +800,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "comrak"
+version = "0.54.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d5910408554659ed848ff469e67ec83b30f179e72cec286cfdae64d1616f466"
+dependencies = [
+ "caseless",
+ "entities",
+ "finl_unicode",
+ "jetscii",
+ "phf 0.13.1",
+ "phf_codegen 0.13.1",
+ "rustc-hash",
+ "smallvec",
+ "typed-arena",
+]
+
+[[package]]
 name = "concurrent-queue"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1613,7 +1630,7 @@ dependencies = [
  "axum-extra 0.12.6",
  "base64 0.22.1",
  "chrono",
- "comrak",
+ "comrak 0.52.0",
  "cron 0.17.0",
  "form_urlencoded",
  "fracture-core-migration",
@@ -1653,7 +1670,7 @@ dependencies = [
  "axum",
  "axum-extra 0.12.6",
  "chrono",
- "comrak",
+ "comrak 0.54.0",
  "fluent-templates",
  "form_urlencoded",
  "fracture-core",
